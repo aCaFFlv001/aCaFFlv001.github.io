@@ -1,29 +1,270 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我的个人站</title>
-<style>
-  body {
-    max-width: 720px;
-    margin: 72px auto;
-    padding: 0 24px;
-    background: #faf6ee;
-    color: #28231d;
-    font: 18px/1.8 system-ui, sans-serif;
-  }
-  h1 { font-size: clamp(38px, 8vw, 72px); line-height: 1.1; }
-  a { color: #784523; }
-  section { margin-top: 56px; border-top: 1px solid #d8cbbd; }
-</style>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091322">
+  <title>灯火可亲 · 二〇二六岁末手记</title>
+  <meta name="description" content="绿蚁新醅酒，红泥小火炉。点一处微光，拾一段旧时光。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://26over.top/">
+  <meta property="og:title" content="灯火可亲 · 二〇二六岁末手记">
+  <meta property="og:description" content="绿蚁新醅酒，红泥小火炉。点一处微光，拾一段旧时光。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='%23a53130' stroke='%23f6c36a'/%3E%3Cpath d='M16 6q2 8 9 10-7 2-9 10-2-8-9-10 7-2 9-10Z' fill='%23ffe6b2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="scroll">
+    <header class="topbar">
+      <div class="identity"><span class="seal year-seal" aria-label="二〇二六" role="img"><span>二〇</span><span>二六</span></span><span>岁末手记</span></div>
+      <div class="tools">
+        <span class="progress" id="progress" role="status">已拾忆光 0 / 8</span>
+        <button class="tool" id="wish-open" type="button"><span aria-hidden="true">✧</span> 放飞一盏灯</button>
+        <button class="tool sound" id="sound" type="button" aria-pressed="true" title="切换点击音效">音效开</button>
+      </div>
+    </header>
 
-<p>个人主页 · 学习 · 作品</p>
-<h1>我的个人站</h1>
-<p>这里收集我的学习资料、随笔和正在做的项目。</p>
-<a href="#library">浏览资料库 ↓</a>
+    <section class="scene" aria-label="江南冬夜互动长卷">
+      <div class="panorama" id="panorama">
+        <svg class="painting" viewBox="0 0 1440 850" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#091322"/><stop offset=".67" stop-color="#162B48"/><stop offset="1" stop-color="#516477"/></linearGradient>
+            <linearGradient id="water" x2="0" y2="1"><stop stop-color="#293f55"/><stop offset=".42" stop-color="#162940"/><stop offset="1" stop-color="#091322"/></linearGradient>
+            <linearGradient id="plaster" x2=".85" y2="1"><stop stop-color="#dcdad3"/><stop offset=".53" stop-color="#a4a8a9"/><stop offset="1" stop-color="#68798a"/></linearGradient>
+            <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#90999c"/><stop offset="1" stop-color="#364656"/></linearGradient>
+            <linearGradient id="riverFade" x2="0" y2="1"><stop stop-color="white" stop-opacity=".82"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+            <linearGradient id="paperLight" x2=".7" y2="1"><stop stop-color="#ffe8ad"/><stop offset=".45" stop-color="#f6c36a"/><stop offset="1" stop-color="#c86332"/></linearGradient>
+            <linearGradient id="redPaper" x2="1" y2=".7"><stop stop-color="#9d2f2b"/><stop offset=".52" stop-color="#f27a51"/><stop offset="1" stop-color="#9a2928"/></linearGradient>
+            <radialGradient id="warm"><stop stop-color="#ffbf6a" stop-opacity=".72"/><stop offset="1" stop-color="#ff9a44" stop-opacity="0"/></radialGradient>
+            <radialGradient id="moonHalo"><stop stop-color="#dce8ed" stop-opacity=".24"/><stop offset="1" stop-color="#dce8ed" stop-opacity="0"/></radialGradient>
+            <pattern id="tiles" width="14" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-15)"><path d="M1 0v10m6-10v10m-7 0h14" stroke="#8495a4" stroke-opacity=".31" fill="none"/></pattern>
+            <pattern id="brick" width="36" height="15" patternUnits="userSpaceOnUse"><path d="M0 .5h36M10 0v7m18 0v8M0 7.5h36" fill="none" stroke="#172637" stroke-opacity=".34"/></pattern>
+            <filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>
+            <clipPath id="riverClip"><path d="M0 642H1440V850H0Z"/></clipPath>
+            <mask id="reflect"><path fill="url(#riverFade)" d="M0 642h1440v165H0Z"/></mask>
+            <g id="sky-lantern">
+              <ellipse rx="52" ry="60" fill="url(#warm)" class="flame"/>
+              <path d="M-20-19Q-22-34 0-35Q22-34 20-19L15 14Q0 22-15 14Z" fill="url(#paperLight)" stroke="#ffeac2" stroke-width="1.1"/>
+              <path d="M-10-29Q-15-8-8 15M10-29Q15-8 8 15M-20-19Q0-13 20-19" fill="none" stroke="#a35c39" stroke-opacity=".57"/>
+              <ellipse cy="15" rx="14" ry="4" fill="#813e2f"/><ellipse cy="14" rx="6" ry="2.5" fill="#fff1bd" class="flame"/>
+              <path d="M0 20v11m0-2 3 6" fill="none" stroke="#e7a461"/>
+            </g>
+            <g id="hanging">
+              <ellipse cy="25" rx="37" ry="34" fill="url(#warm)" class="flame"/>
+              <path d="M0 0v10m0 35v13m-3 0 1-8m5 8-1-8" fill="none" stroke="#d89254" stroke-width="2"/>
+              <path d="M-7 9h14v5h-14zM-7 43h14v4h-14z" fill="#daa158"/>
+              <path d="M-7 13C-26 15-25 41-7 44H7C25 41 26 15 7 13Z" fill="url(#redPaper)" stroke="#ffb072"/>
+              <path d="M-7 14C-17 23-16 36-7 43m14-29c10 9 9 22 0 29M0 14v29" fill="none" stroke="#963026" stroke-opacity=".65"/>
+            </g>
+            <g id="window">
+              <ellipse cx="35" cy="37" rx="73" ry="65" fill="url(#warm)" opacity=".62"/>
+              <path d="M0 73V9L10 0h50l10 9v64Z" fill="#513e37" stroke="#dae0db" stroke-width="2"/>
+              <path d="M6 67V12l7-6h44l7 6v55Z" fill="url(#paperLight)"/>
+              <path d="M6 23h58M6 50h58M20 6v61M50 6v61M35 7v60M6 35h58M6 12l14 11L35 7l15 16 14-11M6 61l14-11 15 16 15-16 14 11" fill="none" stroke="#704737" stroke-width="2.5"/>
+              <path d="M35 35c-22-4-13-19 0-5 13-14 22 1 0 5 22 5 13 19 0 5-13 14-22 0 0-5Z" fill="#b14939"/>
+              <path d="M-5 74h80l-4 6H0Z" fill="#324354"/>
+            </g>
+            <g id="flower">
+              <path d="M0-2C-8-12 3-14 4-6 12-11 16-2 7 1c8 8-1 13-5 5-5 9-13 1-7-3-10-1-5-9 5-5Z" fill="#bd5154" stroke="#ed9391" stroke-width=".8"/><circle cx="2" cy="1" r="2" fill="#ffd795"/>
+            </g>
+          </defs>
 
-<section id="library">
-  <h2>资料库</h2>
-  <p>第一份资料会放在这里。</p>
-</section>
+          <path d="M0 0h1440v665H0Z" fill="url(#sky)"/>
+          <circle cx="1122" cy="192" r="102" fill="url(#moonHalo)"/>
+          <circle id="moon" cx="1122" cy="192" r="37" fill="#e2dfd2" opacity=".89"/>
+          <path d="M1094 198q15-17 32-10t30-4m-51 26q20-9 44-3" fill="none" stroke="#a9b7bb" opacity=".5"/>
+          <g fill="none" stroke="#899baa" opacity=".34">
+            <path d="M1010 221q31-6 53 0t50 0h56m-98 7h132m-1012 12q55-9 97 0h47m-118 9h87M845 306q53-8 110 0h98"/>
+          </g>
+          <path d="M0 425V351q72-17 119-48t96 5q32 19 68 9t62-43q36-34 72-9t72 39q26 10 62 4t58 5q60 29 127 26t110-22q65-39 100-36t68 23q35 20 79 16 55-7 103-41t105-16q77 35 139 27v155Z" fill="#3d536e" opacity=".71"/>
+          <path d="M0 440V373q68-8 114-30t102 10q39 22 91 13t96-8q47 9 82 15t96-4q28-10 71-2t82 10q59-6 98 3t107 2q99-25 148-28t106 11q59 12 108-8t139-26v122Z" fill="#2c435e"/>
+          <path d="M0 452V414q57-23 123-3t127 5q105-34 199-3t212 13q102-21 206-7t186-4q89-21 185-5t202-16v81Z" fill="#25384d"/>
+          <g opacity=".55" stroke="#94a8b5" fill="none">
+            <path d="M0 399q92-8 166 7m245-9q54 9 97 10m303-6q106-8 189 2m197-7q101 12 193-6"/>
+            <path d="M0 421q90-5 210 2m379-7q76 4 152 0m197 12q70 2 124-5" stroke-width="3" filter="url(#blur)"/>
+          </g>
+
+          <path d="M0 640h1440v210H0Z" fill="url(#water)"/>
+          <g clip-path="url(#riverClip)" mask="url(#reflect)">
+            <g class="reflection">
+              <use href="#banks" transform="translate(0 1285) scale(1 -.99)" opacity=".47" filter="url(#blur)"/>
+              <use href="#bridge" transform="translate(0 1286) scale(1 -1)" opacity=".61" filter="url(#blur)"/>
+              <path d="M220 664h70m-89 13h112m-80 11h42m-34 20h55m136-47h59m-90 19h121m-85 17h55m-72 19h87m231-59h88m-71 20h104m-132 18h94m383-31h111m-90 15h70m-78 17h56m-94 17h130" fill="none" stroke="#ffb369" stroke-width="4" stroke-linecap="round" opacity=".52" filter="url(#blur)"/>
+              <path d="M212 690h62m161 31h89m-97 15h49m279-27h75m-103 36h102m295-57h91m-70 42h57m-25 23h68" fill="none" stroke="#f7c78d" stroke-width="1.6" opacity=".66"/>
+              <path d="M302 748h32m-52 11h64m177-44h30m-22 10h55m399 40h78m-59 9h43m216-42h40m-59 10h69" fill="none" stroke="#e99a5b" stroke-width="2.5" opacity=".55"/>
+            </g>
+          </g>
+          <g fill="none" stroke="#8da8bb" stroke-linecap="round" opacity=".25">
+            <path d="M13 673h77m34 23h52m-149 22h110m11 20h104m-232 25h53m274-101h62m-72 33h41m-58 48h83m179-13h50m-37 30h86m20-99h46m9 38h115m-193-13h38m130 74h39m95-99h38m-52 43h76m-45 34h73m111-68h15m-46 39h104m-97 37h50m84-61h80m-138 82h114m76-74h74m-100 44h40"/>
+            <path d="M37 790h190m93 17h164m70-24h111m216 13h90m99-14h133m68 13h141"/>
+          </g>
+
+          <g id="banks">
+            <!-- 背后的马头墙与层叠瓦脊 -->
+            <path d="M0 593V458l42-14v-25h36v-19h35v-19h28v28l31 9v24l37 12v139Z" fill="#72818b" stroke="#263646" stroke-width="4"/>
+            <path d="M0 457l41-15v-23h36v-19h36v-18h30l8 7m-80 15h36m-70 20h35" fill="none" stroke="#d4dde1" stroke-width="4"/>
+            <path d="M315 577V446l43-14v-23h33v-23h35v-23h32v31l29 11v24l52 14v139Z" fill="url(#plaster)" stroke="#273746" stroke-width="4"/>
+            <path d="M313 449l45-17v-22h33v-23h36v-24h32l8 5m-85 21h40m-73 23h36" fill="none" stroke="#e4e9e9" stroke-width="4"/>
+            <path d="M934 579V456l42-13v-23h36v-28h37v-23h30v33l33 10v21l45 16v131Z" fill="url(#plaster)" stroke="#263646" stroke-width="4"/>
+            <path d="M936 454l40-12v-23h36v-27h37v-23h31l9 5m-84 22h37m-72 26h36" fill="none" stroke="#e4e9e9" stroke-width="4"/>
+            <path d="M1232 583V455l44-15v-24h34v-21h35v-25h29v30l30 11v24l36 11v137Z" fill="#8c999e" stroke="#273746" stroke-width="4"/>
+            <path d="M1231 455l45-16v-23h34v-21h35v-25h31l8 6m-81 22h37m-70 22h36" fill="none" stroke="#dfe6e7" stroke-width="4"/>
+            <path d="M401 370v-33h22v35m-27-34h33l-3-8h-28Z" fill="#586876" stroke="#273746" stroke-width="3"/>
+            <path d="M397 330h30" stroke="#edf2f5" stroke-width="3"/>
+            <!-- 左岸两座民居 -->
+            <path d="M14 486l162-51 149 41-9 122H9Z" fill="url(#plaster)" stroke="#243544" stroke-width="4"/>
+            <path d="M0 492q42-5 77-25l98-55q49 31 110 47l51 11-14 11q-71-4-143-27Q75 500 0 502Z" fill="#202c3b"/>
+            <path d="M0 492q42-5 77-25l98-55q49 31 110 47l51 11-14 11q-71-4-143-27Q75 500 0 502Z" fill="url(#tiles)"/>
+            <path d="M0 488q42-4 75-25l100-52q55 32 109 44l39 8 17-4-6 10q-73-6-159-48Q60 486 0 494Z" fill="#eef2f5"/>
+            <path d="M0 503q81 0 178-47 78 28 148 27" fill="none" stroke="#111e2b" stroke-width="7"/>
+            <path d="M330 498l119-49 107 29-4 130H324Z" fill="url(#plaster)" stroke="#233343" stroke-width="4"/>
+            <path d="M305 503q20-2 45-17l100-65q64 36 121 46l22-5-7 11q-33 11-134-24-77 47-127 60Z" fill="#253140"/>
+            <path d="M305 503q20-2 45-17l100-65q64 36 121 46l22-5-7 11q-33 11-134-24-77 47-127 60Z" fill="url(#tiles)"/>
+            <path d="M306 498l20-6 124-71q87 43 121 42l22-5-6 10q-43 11-136-37l-122 70Z" fill="#eef2f5"/>
+            <path d="M37 551h38v47H37zM137 513h32v82h-32zM504 507h25v90h-25Z" fill="#354657" stroke="#5f6c75" stroke-width="4"/>
+            <path d="M56 552v46m97-85v82m364-88v90M21 564h12m50-23h20m214 27h17m151-4h13" stroke="#536371" stroke-width="2"/>
+            <path d="M0 597q124-12 264-3l292 7 49 18-55 23H0Z" fill="url(#stone)"/>
+            <path d="M0 604q117-9 255-7l299 7 46 15-30 6H0Z" fill="url(#brick)"/>
+            <path d="M0 597q139-8 252-5l301 9 47 16m-400-5h278m-478 14h206m231 2h123" fill="none" stroke="#e2e8e9" stroke-opacity=".7" stroke-width="3"/>
+            <!-- 右岸民居 -->
+            <path d="M952 495l150-47 159 31-3 129H947Z" fill="url(#plaster)" stroke="#253646" stroke-width="4"/>
+            <path d="M927 502q86-13 174-86 70 51 172 46l20-8-9 16q-79 29-181-18-84 54-156 55Z" fill="#253140"/>
+            <path d="M927 502q86-13 174-86 70 51 172 46l20-8-9 16q-79 29-181-18-84 54-156 55Z" fill="url(#tiles)"/>
+            <path d="M928 497q88-17 173-83 73 48 171 47l21-8-8 10q-71 25-184-40-80 66-167 79Z" fill="#eef2f5"/>
+            <path d="M1242 502l120-53 78 29v132h-206Z" fill="url(#plaster)" stroke="#263544" stroke-width="4"/>
+            <path d="M1224 509q55-17 137-86 45 38 79 42v26q-42-6-79-31-62 46-126 55Z" fill="#253140"/>
+            <path d="M1224 509q55-17 137-86 45 38 79 42v26q-42-6-79-31-62 46-126 55Z" fill="url(#tiles)"/>
+            <path d="M1226 503q49-15 135-82 38 31 79 43v7q-42-8-79-40-73 61-130 77Z" fill="#eef2f5"/>
+            <path d="M976 528h40v54h-40zM1213 513h29v62h-29zM1353 524h47v54h-47z" fill="#344555" stroke="#697986" stroke-width="4"/>
+            <path d="M995 528v54m-19-36h40m212-33v62m148-51v54m-23-31h47" stroke="#778792" stroke-width="2"/>
+            <path d="M945 601q197-10 318-2l177-4v48h-459l-61-16Z" fill="url(#stone)"/>
+            <path d="M945 601q197-10 318-2l177-4v44h-459l-61-12Z" fill="url(#brick)"/>
+            <path d="M923 623l22-22q175-10 322-4l173-4m-491 35h108m192-8h143" fill="none" stroke="#e3e9eb" stroke-opacity=".75" stroke-width="3"/>
+            <path d="M1058 609h139l22 35h-177Z" fill="#566675"/>
+            <path d="M1058 610h139m-143 9h149m-154 10h160m-165 10h172" stroke="#a9b1b3" stroke-width="2"/>
+          </g>
+          <g id="bridge">
+            <ellipse cx="745" cy="616" rx="109" ry="42" fill="url(#warm)" opacity=".78"/>
+            <path d="M536 640q57-22 105-62 55-51 101-49 57-3 112 55 48 43 98 56h-94c-8-39-51-75-111-75-59 0-102 37-112 75Z" fill="url(#stone)" stroke="#26384a" stroke-width="4"/>
+            <path d="M538 638q57-22 104-61 53-49 101-48 56-3 112 55 49 43 98 55h-95c-8-39-51-74-111-74-59 0-102 37-112 75Z" fill="url(#brick)"/>
+            <path d="M623 639c11-46 58-89 124-89s113 43 125 89m-236 1c10-38 53-75 111-75 60 0 103 36 111 75" fill="none" stroke="#a9acaa" stroke-width="3"/>
+            <path d="M640 605l10 7m8-29 10 11m15-29 8 12m21-23 3 13m30-17v15m32-11-4 14m31-4-7 12m30 6-10 11m27 10-10 9" stroke="#344657" fill="none" stroke-width="2"/>
+            <path d="M541 635q57-25 96-63 53-49 105-50 58-2 110 52 44 43 97 61" stroke="#263747" stroke-width="10" fill="none"/>
+            <path d="M541 630q57-25 96-63 53-49 105-50 58-2 110 52 44 43 97 61" stroke="#e0e6e8" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M588 617v-17m40-13v-17m43-12v-19m49-5v-18m52 19v-19m49 43v-19m43 56v-17m40 42v-17" stroke="#8e9da3" stroke-width="5"/>
+          </g>
+
+          <g id="window-art" transform="translate(215 509)"><use href="#window"/></g>
+          <g id="red-art" transform="translate(426 479)">
+            <g class="swing"><use href="#hanging"/></g><g transform="translate(54 3) scale(.88)"><g class="swing second"><use href="#hanging"/></g></g>
+          </g>
+          <g id="door-art" transform="translate(1071 494)">
+            <ellipse cx="47" cy="57" rx="75" ry="63" fill="url(#warm)" opacity=".35"/>
+            <path d="M0 109V4l9-8h78l10 8v105Z" fill="#394755" stroke="#d7d7cc" stroke-width="3"/>
+            <path d="M8 107V8h81v99Z" fill="#623d38" stroke="#322c2d" stroke-width="5"/>
+            <path d="M14 14h31v84H14zM52 14h31v84H52z" fill="none" stroke="#965a49" stroke-width="2"/>
+            <path d="m48 27 21 21-21 21-21-21Z" fill="#c53c32" stroke="#e9a36c"/>
+            <text x="48" y="55" text-anchor="middle" fill="#ffe2a4" font-size="21" class="brush">福</text>
+            <path d="M78 64q-5 8 0 14m-7 0h15v20H71Z" fill="#c63d2d" stroke="#eb9c6a"/><path d="m71 79 7 6 8-6" fill="none" stroke="#f4c37c"/>
+          </g>
+          <g id="plum-art">
+            <path d="M1332 625q25-26 3-60-12-18-43-33m45 42q18-33 1-66m-14 43q-25-5-53-2m70 28q27-29 59-36m-58-10q15-22 43-29m-50 28q-9-23-33-41m58 72q9-20 8-37m14 23 28 2" fill="none" stroke="#30282d" stroke-width="6" stroke-linecap="round"/>
+            <path d="M1333 619q24-24 0-59m-12-15-35-11m63 37q24-20 50-27m-60-11-6-23m19 16 28-20m-69 44-25-1" fill="none" stroke="#d1ccc7" stroke-width="2.3" stroke-linecap="round"/>
+            <use href="#flower" x="1292" y="532"/><use href="#flower" x="1270" y="548"/><use href="#flower" x="1303" y="489"/><use href="#flower" x="1338" y="508"/><use href="#flower" x="1384" y="502"/><use href="#flower" x="1368" y="528"/><use href="#flower" x="1401" y="540"/><use href="#flower" x="1410" y="551"/><use href="#flower" x="1320" y="550"/><use href="#flower" x="1355" y="566"/>
+          </g>
+          <g id="boat-art" transform="translate(980 660)">
+            <path d="M124 9q32-10 44-43" fill="none" stroke="#a79b89" stroke-width="1.6"/>
+            <path d="M-71 6Q29 25 149 1l-17 16Q32 38-57 21Z" fill="#181f2b" stroke="#52616a" stroke-width="2"/>
+            <path d="M-26 12q9-42 39-44h47q30 6 37 44-70 11-123 0Z" fill="#232b35" stroke="#9a8e7d" stroke-width="2"/>
+            <path d="M-11 14q5-34 33-44m-19 46q4-35 24-47m-9 49q6-39 24-48m-9 48q3-41 21-48m-6 48q4-35 18-44m-4 42q4-31 14-36m-1 35q4-26 10-27" fill="none" stroke="#61717b" stroke-width="2"/>
+            <path d="M-71 6q85 22 220-5m-169 4q7-24 25-31" fill="none" stroke="#d2d9d7" stroke-width="2.5"/>
+            <ellipse cx="108" cy="-8" rx="34" ry="25" fill="url(#warm)" class="flame"/>
+            <path d="M108 12v-39l-8 5m-4 1h8l2 12H95Z" fill="url(#paperLight)" stroke="#976342" stroke-width="1.6"/>
+          </g>
+          <g id="lantern-first" transform="translate(312 267) scale(1.02)"><g class="float first"><use href="#sky-lantern"/></g></g>
+          <g id="lantern-home" transform="translate(544 351) scale(.67)"><g class="float second"><use href="#sky-lantern"/></g></g>
+          <g id="lantern-star" transform="translate(1037 292) scale(.82)"><g class="float third"><use href="#sky-lantern"/></g></g>
+        </svg>
+        <div class="wish-lanterns" id="wish-lanterns" aria-label="今夜放飞的寄语"></div>
+        <div class="hotspots" id="hotspots"></div>
+      </div>
+      <canvas id="effects" aria-hidden="true"></canvas>
+
+      <div class="hero">
+        <p class="eyebrow"><span></span> 岁末卷 · 冬夜篇 <span></span></p>
+        <h1>灯火可亲</h1>
+        <p class="subtitle">绿蚁新醅酒，红泥小火炉</p>
+        <p class="invitation">灯火仍在，故人犹近。<br>点一处微光，拾一段旧时光。</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-title"><span aria-hidden="true">✦</span> 拾光小记 <small>八处灯火 · 一封信</small></div>
+      <nav id="memory-index" aria-label="八个主题"></nav>
+      <button class="letter-button" id="letter-open" type="button" hidden>✉ 岁末信笺</button>
+    </footer>
+  </main>
+
+  <dialog id="memory-dialog" class="paper-dialog album" aria-labelledby="memory-name">
+    <header class="album-header">
+      <div class="dialog-header">
+        <p id="memory-kicker"></p>
+        <button class="close" type="button" data-close aria-label="关闭画册">×</button>
+      </div>
+      <h2 id="memory-name"></h2>
+      <p class="page-count" id="memory-page" role="status" aria-atomic="true" tabindex="-1"></p>
+    </header>
+    <article class="album-page" id="album-page">
+      <div class="photo-grid" id="memory-photos"></div>
+      <div class="album-copy">
+        <h3 id="memory-title"></h3>
+        <div class="story" id="memory-story" tabindex="0" role="region" aria-label="正文"></div>
+        <span class="seal story-seal" id="memory-seal"></span>
+      </div>
+    </article>
+    <nav class="card-controls" id="album-controls" aria-label="画册翻页">
+      <button type="button" id="memory-prev" aria-label="上一帧">← <span>上一帧</span></button>
+      <div class="page-dots" id="memory-dots"></div>
+      <button type="button" id="memory-next"><span>下一帧</span> →</button>
+    </nav>
+  </dialog>
+
+  <dialog id="wish-dialog" class="paper-dialog compact" aria-labelledby="wish-title">
+    <div class="dialog-header"><p>天灯 · 寄意</p><button class="close" type="button" data-close aria-label="关闭寄语">×</button></div>
+    <form id="wish-form">
+      <h2 id="wish-title">放飞一盏灯</h2>
+      <p>写下一句愿望，让它从石桥边升起。寄语只留在当前会话。</p>
+      <label for="wish-text">你的冬夜寄语</label>
+      <textarea id="wish-text" maxlength="80" required rows="3" placeholder="愿新岁，所念皆安。"></textarea>
+      <button class="primary" type="submit">放飞寄语 <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="letter-dialog" class="paper-dialog compact" aria-labelledby="letter-title">
+    <div class="dialog-header"><p>冬夜终章 · 私启</p><button class="close" type="button" data-close aria-label="关闭信笺">×</button></div>
+    <article>
+      <h2 id="letter-title"></h2>
+      <div class="letter-art" id="letter-art"></div>
+      <div class="story letter-story" id="letter-story"></div>
+    </article>
+  </dialog>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <header class="lightbox-tools">
+      <p id="lightbox-title"></p>
+      <button id="lightbox-zoom" type="button" aria-pressed="false">原尺寸</button>
+      <button type="button" data-close aria-label="关闭大图" autofocus>×</button>
+    </header>
+    <div class="lightbox-view" id="lightbox-view" tabindex="0" role="region" aria-label="大图浏览区域">
+      <img id="lightbox-image" alt="" draggable="false">
+    </div>
+  </dialog>
+  <div class="sr-only" id="announcement" role="status"></div>
+  <noscript>请启用 JavaScript，以点亮画卷里的八则记忆。</noscript>
+</body>
 </html>

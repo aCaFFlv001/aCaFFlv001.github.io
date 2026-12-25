@@ -1,0 +1,51 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.swp
+*.swo
+*.log
+*~
+.vscode/
+.idea/
+
+# Local dependencies, credentials and backups
+node_modules/
+.env
+.env.*
+backup/
+backups/
+_backup/
+_backups/
+
+# Local source material, drafts and release checks
+/photos/
+/release-audit/
+illustration.md
+web2.0.md
+web3.0.md
+drafts/
+
+# Retired artwork kept locally
+/assets/photos/arrival-ticket.svg
+/assets/photos/boat.svg
+/assets/photos/bookmark.svg
+/assets/photos/door-umbrella.svg
+/assets/photos/finale.svg
+/assets/photos/first-wish.svg
+/assets/photos/fortune.svg
+/assets/photos/home-light.svg
+/assets/photos/illustration8.jpg
+/assets/photos/lantern-mending.svg
+/assets/photos/new-year-rice.svg
+/assets/photos/plum-vase.svg
+/assets/photos/plum.svg
+/assets/photos/previews/illustration8.jpg.webp
+/assets/photos/red-lanterns.svg
+/assets/photos/river-steps.svg
+/assets/photos/star-letter.svg
+/assets/photos/tea-window.svg
+/assets/photos/window.svg
