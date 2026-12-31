@@ -6,7 +6,7 @@ export const themes = [
     illustration: "assets/photos/illustration1.jpg",
     preface: "我是暑假才开始接触AI Agent。我用着从Microsoft Store里下载的Codex，接入Deepseek的API，使用Deepseek V4 Flash完成了一篇数模的论文。说实话，没有AI的话，我大概不会那么快学md学Latex。下半年我开始用OpenCode接入Deepseek V4.1 1017完成大物和电设报告并总结skills。Deepseek推出1214后不久我就用上了GPT-6.3 Astra。现在我的主力已经是OpenCode+GPT6.3 Astra/6.2 Sol以及aistudio中免费的Gemini 4 Hydrogen啦。AI总是为我带来惊喜与焦虑。北海啊，要多想。",
     entries: [
-      { title: "2.7-AI制作红白封面", story: "跟豆姐输出多轮终于有点样子了，虽然头饰还是不对，没办法，尽力了", photos: ["assets/photos/2.7hongbao.png"] },
+      { title: "2.7-AI制作红包封面", story: "跟豆姐输出多轮终于有点样子了，虽然头饰还是不对，没办法，尽力了", photos: ["assets/photos/2.7hongbao.png"] },
       { title: "12.20-初见GPT", story: "孩子们好起来了，我也是充上GPT了！吓哭了Astra大人", photos: ["assets/photos/12.20gpt.jpg"] }
     ]
   },
